@@ -1,0 +1,5 @@
+{
+  "env_name": "MountainCarContinuous-v0",
+  "max_episode_steps": 999,
+  "reward_threshold": 90.0
+}

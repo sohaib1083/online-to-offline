@@ -1,0 +1,55 @@
+[project]
+name = "pm_env"
+version = "0.1.0"
+description = "Let an LLM execute tasks in an environment."
+classifiers = ["Private :: Do not Upload"]
+requires-python = ">=3.13"
+dependencies = [
+    "fastmcp",
+    "litellm",
+    "litestar>=2.17.0",
+    "pydantic",
+    "typer>=0.19.0",
+    "rich",
+    "uvicorn[standard]>=0.35.0",
+    "websockets>=11.0.0",
+    "streamlit>=1.49.0",
+    "loguru>=0.7.3",
+    "pymongo>=4.14.1",
+    "textual>=6.2.1",
+    "numpy>=1.24.0",
+    "gymnasium>=0.29.0",
+    "stable-baselines3>=2.0.0",
+    "torch>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pm_env[test]",
+  "ruff",
+  "rust-just",
+  "textual-dev>=1.8.0",
+]
+
+test = [
+  "pytest>=8.4.1",
+  "pytest-randomly>=3.16.0",
+  "pytest-xdist",
+  "pytest-asyncio",
+]
+
+[project.scripts]
+pm_env = "pm_env.entrypoints:app"
+
+[build-system]
+requires = ["uv_build>=0.6.5"]
+build-backend = "uv_build"
+
+[tool.ruff.lint]
+select = [
+  "E4",
+  "E7",
+  "E9",
+  "F",
+  "UP",
+]

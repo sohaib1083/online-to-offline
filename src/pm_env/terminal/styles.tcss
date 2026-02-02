@@ -1,0 +1,162 @@
+/* PM-Env Dashboard Styles */
+
+/* Main layout: sidebar on left, content on right */
+Horizontal {
+    width: 100%;
+    height: 100%;
+}
+
+/* Sidebar styling */
+RunListView {
+    width: 35;
+    border-right: solid $primary;
+    background: $panel;
+}
+
+NavItem {
+    height: auto;
+    padding: 1 2;
+}
+
+NavItem:hover {
+    background: transparent !important;
+    text-style: none !important;
+}
+
+NavItem.-active {
+    background: transparent !important;
+}
+
+NavItem:focus {
+    background: transparent !important;
+}
+
+NavItem:focus-within {
+    background: transparent !important;
+}
+
+NavItem.-active .nav-item-content {
+    text-style: bold;
+}
+
+.nav-item-content {
+    width: 100%;
+}
+
+/* Right side detail view */
+RunDetailView {
+    width: 1fr;
+}
+
+/* Header section (fixed at top of detail view) */
+RunHeader {
+    height: auto;
+    min-height: 3;
+    max-height: 5;
+    border-bottom: solid $primary;
+    background: $panel;
+    padding: 1;
+}
+
+#run-header-content {
+    width: 100%;
+}
+
+/* Transcript view (scrollable) */
+TranscriptView {
+    height: 1fr;
+    padding: 1;
+    overflow-y: auto;
+}
+
+#transcript-content {
+    width: 100%;
+}
+
+/* Container for event widgets */
+#transcript-events-container {
+    width: 100%;
+    height: 1fr;
+}
+
+/* Individual event RichLog styling */
+.event-richlog {
+    width: 100%;
+    height: auto;
+    max-height: 999;
+    min-height: 3;
+    background: $panel;
+    margin-top: 1;
+    margin-bottom: 1;
+    margin-left: 2;
+    margin-right: 2;
+    padding: 1 2;
+    scrollbar-size: 0 0;
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
+
+.event-richlog:focus {
+    border: none;
+}
+
+.initial-message {
+    padding: 1;
+    color: $text-muted;
+}
+
+/* Status indicators with colors */
+.status-connecting {
+    color: $warning;
+}
+
+.status-connected {
+    color: $success;
+}
+
+.status-completed {
+    color: $success;
+}
+
+.status-failed {
+    color: $error;
+}
+
+/* Hidden elements */
+.hidden {
+    display: none;
+}
+
+/* Status colors for navbar items */
+.status-transparent {
+    background: transparent;
+}
+
+.status-running {
+    background: transparent;
+}
+
+.status-passed {
+    background: #90ee9055;  /* Pastel green */
+}
+
+.status-failed {
+    background: #ff6b6b55;  /* Pastel red */
+}
+
+.status-error {
+    background: #ffd93d55;  /* Pastel yellow */
+}
+
+
+
+/* Main console view */
+MainConsoleView {
+    height: 1fr;
+    padding: 1;
+    overflow-y: auto;
+}
+
+#console-content {
+    width: 100%;
+}

@@ -1,0 +1,31 @@
+name: Run tests
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+  push:
+    branches:
+      - master
+      - main
+  workflow_dispatch:
+jobs:
+  validate:
+    name: Validate environment
+    runs-on: arc-runner-set
+    container:
+      image: 727646507282.dkr.ecr.us-east-2.amazonaws.com/ci:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+      - name: Install system dependencies
+        run: nix develop --command echo "✅ Installed Nix packages"
+      - name: Install Python dependencies
+        run: nix develop --command uv run --frozen --extra dev echo "✅ Installed Python packages"
+      - name: Lint
+        run: nix develop --command just lint
+      - name: Test
+        run: nix develop --command just test
+      - name: Check environment starts
+        run: nix develop --command just check

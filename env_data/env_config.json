@@ -1,0 +1,6 @@
+{
+  "env_name": "MountainCarContinuous-v0",
+  "max_episode_steps": 999,
+  "reward_threshold": 90.0,
+  "description": "A continuous control environment where the agent must drive an underpowered car up a steep hill."
+}
